@@ -25,6 +25,12 @@ Support pages have their own privacy policies. Information you submit there is s
 
 リンク先にはそれぞれのプライバシーポリシーが適用されます。問い合わせは利用者が自分で送信するもので、拡張機能による自動送信はありません。
 
+## Troubleshooting / 不具合の調査
+
+KUDs may use AI tools from OpenAI or Anthropic (United States) to investigate bugs. We limit the information we provide to what the investigation requires, such as the browser version, steps to reproduce the issue and error counts. We do not provide the body of support emails to these tools. The extension itself does not send data to these tools.
+
+KUDs は不具合の調査に OpenAI や Anthropic（米国）の AI ツールを使うことがあります。ツールに渡す情報は、ブラウザーのバージョン、再現手順、エラーの件数など、調査に必要な範囲に限ります。問い合わせメールの本文は渡しません。拡張機能自体がこれらのツールにデータを送ることはありません。
+
 ## Help and feedback / お問い合わせ
 
 - [Report a bug or request a feature on GitHub](https://github.com/KUDsCo/timestamp-injector-for-gemini/issues/new) · [不具合の報告・機能の要望](https://github.com/KUDsCo/timestamp-injector-for-gemini/issues/new) — Public, GitHub sign-in required / 公開・GitHub ログインが必要です。
