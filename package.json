@@ -4,9 +4,13 @@
   "private": true,
   "description": "Timestamp Injector for Gemini - Build tools",
   "scripts": {
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "test": "node --test"
   },
   "dependencies": {
     "archiver": "^7.0.1"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15"
   }
 }

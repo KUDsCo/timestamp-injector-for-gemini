@@ -96,10 +96,17 @@ function formatTimestamp(date, format) {
 }
 
 // 4. Inject Time Element
-function appendTimestampElement(targetElem, timestamp, role) {
+function renderTimestamp(targetElem, timestamp, role, inside = false) {
     if (!targetElem) return;
-    const sibling = targetElem.nextElementSibling;
-    const existing = sibling?.classList.contains('gemini-timestamp') ? sibling : null;
+    const existing = inside
+        ? targetElem.querySelector(':scope > time.gemini-timestamp')
+        : targetElem.nextElementSibling?.matches('time.gemini-timestamp') ? targetElem.nextElementSibling : null;
+    if (!timestamp) {
+        existing?.remove();
+        return;
+    }
+    // Gemini can add the action bar after rendering the message body.
+    if (inside && existing && existing !== targetElem.lastElementChild) targetElem.append(existing);
     if (existing?.dataset.timestamp === String(timestamp)) return;
 
     const date = new Date(timestamp * 1000);
@@ -123,20 +130,23 @@ function appendTimestampElement(targetElem, timestamp, role) {
         textAlign: role === 'user' ? 'right' : 'left'
     });
 
-    if (!existing) targetElem.insertAdjacentElement('afterend', timeEl);
+    if (!existing) targetElem.insertAdjacentElement(inside ? 'beforeend' : 'afterend', timeEl);
 }
 
 function processAllContainers() {
     for (const container of document.querySelectorAll('.conversation-container[id]')) {
         const timestamp = timestampMap.get(container.id);
         for (const [selector, role] of [['user-query', 'user'], ['model-response', 'model']]) {
-            const target = container.querySelector(selector);
-            if (timestamp) {
-                appendTimestampElement(target, timestamp, role);
-            } else if (target?.nextElementSibling?.classList.contains('gemini-timestamp')) {
-                target.nextElementSibling.remove();
-            }
+            renderTimestamp(container.querySelector(selector), timestamp, role);
         }
+    }
+
+    // The new UI groups both sections under the turn ID. Keep the time
+    // inside each section so it shares the message's layout and lifecycle.
+    for (const section of document.querySelectorAll('section[data-test-id="user-query"], section[data-test-id="model-response"]')) {
+        const id = section.parentElement?.closest('[id]')?.id;
+        const role = section.getAttribute('data-test-id') === 'user-query' ? 'user' : 'model';
+        renderTimestamp(section, timestampMap.get(id), role, true);
     }
 }
 
