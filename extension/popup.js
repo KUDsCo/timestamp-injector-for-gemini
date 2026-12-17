@@ -1,3 +1,15 @@
+const japanese = chrome.i18n.getUILanguage().split('-')[0] === 'ja';
+document.documentElement.lang = japanese ? 'ja' : 'en';
+for (const el of document.querySelectorAll('[data-i18n]')) {
+    el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
+}
+for (const el of document.querySelectorAll('[data-i18n-title]')) {
+    el.title = chrome.i18n.getMessage(el.getAttribute('data-i18n-title'));
+    el.setAttribute('aria-label', el.title);
+}
+
+document.getElementById('version').textContent = 'v' + chrome.runtime.getManifest().version;
+
 const DEFAULT_SETTINGS = {
     enabled: true,
     textColor: '#888888',
@@ -10,6 +22,7 @@ const DEFAULT_SETTINGS = {
 
 function updateUIState(enabled) {
     const panel = document.getElementById('settingsPanel');
+    panel.inert = !enabled;
     if (enabled) {
         panel.classList.remove('disabled-overlay');
     } else {

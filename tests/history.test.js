@@ -152,3 +152,25 @@ test('saved typography applies to legacy history immediately', async () => {
     assert.equal(time.style.fontStyle, 'normal');
     assert.equal(time.style.fontFamily, 'monospace');
 });
+
+for (const [browser, site] of [['en', 'ja'], ['ja', 'en']]) {
+    test('font settings from ' + browser + ' popup work on ' + site + ' site after navigation', async () => {
+        const p = page(modern(), {});
+        await Promise.resolve();
+        const { document: popup } = parseHTML(fs.readFileSync(__dirname + '/../extension/popup.html', 'utf8'));
+        const labels = require('../extension/_locales/' + browser + '/messages.json');
+        assert.ok(labels.font.message && labels.italic.message);
+        const font = popup.querySelector('option[value="Georgia, serif"]').value;
+        p.document.documentElement.lang = site;
+        p.change({ fontFamily: font, italic: false });
+        p.parse(JSON.stringify(history()));
+        p.times();
+        p.document.body.innerHTML = modern('1234').replace('Answer', site === 'ja' ? '回答' : 'Answer');
+        p.parse(JSON.stringify(history('1234')));
+        assert.deepEqual(p.times(), [seconds, seconds]);
+        for (const time of p.document.querySelectorAll('time')) {
+            assert.equal(time.style.fontStyle, 'normal');
+            assert.equal(time.style.fontFamily, 'Georgia, serif');
+        }
+    });
+}

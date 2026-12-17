@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Timestamp Injector for Gemini",
-  "version": "1.3.0",
+  "name": "__MSG_extensionName__",
+  "version": "1.4.0",
   "permissions": [
     "storage"
   ],
@@ -39,6 +39,7 @@
       "world": "MAIN"
     }
   ],
-  "description": "Displays the recorded time of each Gemini turn in your preferred date and time format.",
-  "minimum_chrome_version": "111"
+  "description": "__MSG_extensionDescription__",
+  "minimum_chrome_version": "111",
+  "default_locale": "en"
 }

@@ -1,0 +1,92 @@
+{
+  "extensionName": {
+    "message": "Timestamp Injector for Gemini"
+  },
+  "extensionDescription": {
+    "message": "Displays the recorded time of each Gemini turn in your preferred date and time format."
+  },
+  "timestamps": {
+    "message": "Timestamps"
+  },
+  "enable": {
+    "message": "Show timestamps"
+  },
+  "color": {
+    "message": "Text Color"
+  },
+  "white": {
+    "message": "White"
+  },
+  "gray": {
+    "message": "Gray (Default)"
+  },
+  "black": {
+    "message": "Black"
+  },
+  "blue": {
+    "message": "Blue"
+  },
+  "custom": {
+    "message": "Custom Color"
+  },
+  "font": {
+    "message": "Font"
+  },
+  "defaultFont": {
+    "message": "Gemini default"
+  },
+  "system": {
+    "message": "System UI"
+  },
+  "mono": {
+    "message": "Monospace"
+  },
+  "size": {
+    "message": "Text Size"
+  },
+  "small": {
+    "message": "Small"
+  },
+  "medium": {
+    "message": "Medium"
+  },
+  "large": {
+    "message": "Large"
+  },
+  "italic": {
+    "message": "Italic"
+  },
+  "dateFormat": {
+    "message": "Date Format"
+  },
+  "reset": {
+    "message": "Reset to Defaults"
+  },
+  "feedback": {
+    "message": "Help & feedback"
+  },
+  "issues": {
+    "message": "Report a bug or suggest a feature"
+  },
+  "blog": {
+    "message": "Ask on the blog (Japanese)"
+  },
+  "contact": {
+    "message": "Contact KUDs privately"
+  },
+  "email": {
+    "message": "Email"
+  },
+  "notice": {
+    "message": "GitHub and blog posts are public. Keep personal data and chats private. Report security issues by email."
+  },
+  "hourCycle": {
+    "message": "Time Format"
+  },
+  "hour24": {
+    "message": "24-hour"
+  },
+  "hour12": {
+    "message": "12-hour (AM/PM)"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "extensionName": {
+    "message": "Gemini 用タイムスタンプ表示"
+  },
+  "extensionDescription": {
+    "message": "Gemini に記録されたやり取りの日時を、質問と回答の下に表示します。"
+  },
+  "timestamps": {
+    "message": "タイムスタンプ"
+  },
+  "enable": {
+    "message": "日時を表示"
+  },
+  "color": {
+    "message": "文字色"
+  },
+  "white": {
+    "message": "白"
+  },
+  "gray": {
+    "message": "グレー（標準）"
+  },
+  "black": {
+    "message": "黒"
+  },
+  "blue": {
+    "message": "青"
+  },
+  "custom": {
+    "message": "色を指定"
+  },
+  "font": {
+    "message": "フォント"
+  },
+  "defaultFont": {
+    "message": "Gemini の標準フォント"
+  },
+  "system": {
+    "message": "システム標準"
+  },
+  "mono": {
+    "message": "等幅"
+  },
+  "size": {
+    "message": "文字サイズ"
+  },
+  "small": {
+    "message": "小"
+  },
+  "medium": {
+    "message": "中"
+  },
+  "large": {
+    "message": "大"
+  },
+  "italic": {
+    "message": "斜体"
+  },
+  "dateFormat": {
+    "message": "日時の形式"
+  },
+  "reset": {
+    "message": "初期設定に戻す"
+  },
+  "feedback": {
+    "message": "お問い合わせ・フィードバック"
+  },
+  "issues": {
+    "message": "不具合の報告・機能の要望"
+  },
+  "blog": {
+    "message": "ブログで質問する"
+  },
+  "contact": {
+    "message": "非公開で相談する"
+  },
+  "email": {
+    "message": "メール"
+  },
+  "notice": {
+    "message": "GitHub とブログの投稿は公開されます。個人情報や会話は載せず、脆弱性はメールでご連絡ください。"
+  },
+  "hourCycle": {
+    "message": "時刻の形式"
+  },
+  "hour24": {
+    "message": "24時間制"
+  },
+  "hour12": {
+    "message": "12時間制（AM/PM）"
+  }
+}
