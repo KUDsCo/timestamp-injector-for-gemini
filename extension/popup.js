@@ -2,6 +2,8 @@ const DEFAULT_SETTINGS = {
     enabled: true,
     textColor: '#888888',
     fontSize: '0.875rem',
+    fontFamily: 'inherit',
+    italic: true,
     dateFormat: 'YYYY/MM/DD HH:mm:ss',
     hourCycle: '24'
 };
@@ -48,16 +50,17 @@ function updateColorActiveState(color) {
     }
 }
 
-// Load current settings
-chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
+const selects = ['fontFamily', 'fontSize', 'dateFormat', 'hourCycle'];
+
+function showSettings(items) {
     document.getElementById('enableToggle').checked = items.enabled;
-    document.getElementById('fontSize').value = items.fontSize;
-    document.getElementById('dateFormat').value = items.dateFormat;
-    document.getElementById('hourCycle').value = items.hourCycle;
-    
+    document.getElementById('italic').checked = items.italic;
+    for (const key of selects) document.getElementById(key).value = items[key];
     updateColorActiveState(items.textColor);
     updateUIState(items.enabled);
-});
+}
+
+chrome.storage.sync.get(DEFAULT_SETTINGS, showSettings);
 
 // Helper to send real-time preview message to content script
 function sendPreviewMessage(type, value) {
@@ -103,30 +106,19 @@ document.querySelectorAll('.color-swatch').forEach(btn => {
     });
 });
 
-document.getElementById('fontSize').addEventListener('change', (e) => {
-    chrome.storage.sync.set({ fontSize: e.target.value });
+for (const key of selects) {
+    document.getElementById(key).addEventListener('change', (e) => {
+        chrome.storage.sync.set({ [key]: e.target.value });
+    });
+}
+
+document.getElementById('italic').addEventListener('change', (e) => {
+    chrome.storage.sync.set({ italic: e.target.checked });
 });
 
-document.getElementById('dateFormat').addEventListener('change', (e) => {
-    chrome.storage.sync.set({ dateFormat: e.target.value });
-});
-
-document.getElementById('hourCycle').addEventListener('change', (e) => {
-    chrome.storage.sync.set({ hourCycle: e.target.value });
-});
-
-// Reset Button
 document.getElementById('resetBtn').addEventListener('click', () => {
     chrome.storage.sync.set(DEFAULT_SETTINGS, () => {
-        document.getElementById('enableToggle').checked = DEFAULT_SETTINGS.enabled;
-        document.getElementById('fontSize').value = DEFAULT_SETTINGS.fontSize;
-        document.getElementById('dateFormat').value = DEFAULT_SETTINGS.dateFormat;
-        document.getElementById('hourCycle').value = DEFAULT_SETTINGS.hourCycle;
-        
-        updateColorActiveState(DEFAULT_SETTINGS.textColor);
-        updateUIState(DEFAULT_SETTINGS.enabled);
-        
-        // Reset preview as well
+        showSettings(DEFAULT_SETTINGS);
         sendPreviewMessage('textColor', DEFAULT_SETTINGS.textColor);
     });
 });
