@@ -13,7 +13,7 @@
     }
 
     body {
-      width: 280px;
+      width: 352px;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -22,7 +22,7 @@
     }
 
     .header {
-      padding: 16px 20px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -37,11 +37,11 @@
     }
 
     .container {
-      padding: 16px 20px;
+      padding: 10px 16px;
     }
 
     .setting-group {
-      margin-bottom: 20px;
+      margin-bottom: 9px;
     }
 
     .setting-group:last-child {
@@ -53,14 +53,14 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
 
     /* Form controls */
     select {
       width: 100%;
       box-sizing: border-box;
-      padding: 8px 12px;
+      padding: 6px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background-color: var(--surface);
@@ -149,7 +149,7 @@
       font-size: 14px;
       font-style: italic;
       cursor: pointer;
-      padding-top: 22px;
+      padding-top: 20px;
     }
 
     .italic-option input {
@@ -211,7 +211,7 @@
     /* Reset Button */
     .reset-btn {
       width: 100%;
-      padding: 10px;
+      padding: 8px;
       background-color: white;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -220,7 +220,7 @@
       font-weight: 500;
       cursor: pointer;
       transition: background-color 0.2s;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .reset-btn:hover {
@@ -233,14 +233,46 @@
       pointer-events: none;
       transition: opacity 0.2s;
     }
+    .switch input:focus-visible + .slider {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    footer h4 {
+      margin: 0 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    #version { color: var(--text-secondary); font-size: 12px; font-weight: normal; }
+    footer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 26px;
+      color: #1558b0;
+      text-decoration: none;
+    }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+    footer small { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+    footer small::after { content: " ↗"; }
+    footer p { margin: 6px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="header">
-    <h3>Timestamps</h3>
+    <h3 data-i18n="timestamps">Timestamps</h3>
     <div class="toggle-container">
       <label class="switch">
-        <input type="checkbox" id="enableToggle" aria-label="Show timestamps" checked>
+        <input type="checkbox" id="enableToggle" aria-label="Show timestamps" data-i18n-title="enable" checked>
         <span class="slider"></span>
       </label>
     </div>
@@ -249,57 +281,57 @@
   <div class="container">
     <div id="settingsPanel">
       <div class="setting-group">
-        <label class="setting-label">Text Color</label>
+        <label class="setting-label" data-i18n="color">Text Color</label>
         <div class="color-palette" id="colorPalette">
-          <button class="color-swatch" style="background-color: #ffffff;" data-color="#ffffff" title="White"></button>
-          <button class="color-swatch" style="background-color: #888888;" data-color="#888888" title="Gray (Default)"></button>
-          <button class="color-swatch" style="background-color: #000000;" data-color="#000000" title="Black"></button>
-          <button class="color-swatch" style="background-color: #1a73e8;" data-color="#1a73e8" title="Blue"></button>
+          <button class="color-swatch" style="background-color: #ffffff;" data-color="#ffffff" title="White" data-i18n-title="white"></button>
+          <button class="color-swatch" style="background-color: #888888;" data-color="#888888" title="Gray (Default)" data-i18n-title="gray"></button>
+          <button class="color-swatch" style="background-color: #000000;" data-color="#000000" title="Black" data-i18n-title="black"></button>
+          <button class="color-swatch" style="background-color: #1a73e8;" data-color="#1a73e8" title="Blue" data-i18n-title="blue"></button>
           
-          <div class="custom-color-wrapper" id="customColorWrapper" title="Custom Color">
-            <input type="color" id="textColor" class="custom-color-input">
+          <div class="custom-color-wrapper" id="customColorWrapper" title="Custom Color" data-i18n-title="custom">
+            <input type="color" id="textColor" data-i18n-title="custom" class="custom-color-input">
           </div>
         </div>
       </div>
       
       <div class="setting-group">
-        <label class="setting-label" for="fontFamily">Font</label>
+        <label class="setting-label" for="fontFamily" data-i18n="font">Font</label>
         <select id="fontFamily">
-          <option value="inherit">Gemini default</option>
-          <option value="system-ui, sans-serif">System UI</option>
+          <option value="inherit" data-i18n="defaultFont">Gemini default</option>
+          <option value="system-ui, sans-serif" data-i18n="system">System UI</option>
           <option value="Arial, sans-serif">Arial</option>
           <option value="Verdana, sans-serif">Verdana</option>
           <option value="Georgia, serif">Georgia</option>
           <option value="'Times New Roman', serif">Times New Roman</option>
           <option value="'Courier New', monospace">Courier New</option>
-          <option value="monospace">Monospace</option>
+          <option value="monospace" data-i18n="mono">Monospace</option>
         </select>
       </div>
 
       <div class="setting-group type-row">
         <div>
-          <label class="setting-label" for="fontSize">Text Size</label>
+          <label class="setting-label" for="fontSize" data-i18n="size">Text Size</label>
           <select id="fontSize">
-            <option value="0.75rem">Small</option>
-            <option value="0.875rem">Medium</option>
-            <option value="1rem">Large</option>
+            <option value="0.75rem" data-i18n="small">Small</option>
+            <option value="0.875rem" data-i18n="medium">Medium</option>
+            <option value="1rem" data-i18n="large">Large</option>
           </select>
         </div>
         <label class="italic-option">
           <input type="checkbox" id="italic" checked>
-          Italic
+          <span data-i18n="italic">Italic</span>
         </label>
       </div>
 
       <div class="setting-group">
-        <label class="setting-label" for="hourCycle">Time Format</label>
+        <label class="setting-label" for="hourCycle" data-i18n="hourCycle">Time Format</label>
         <select id="hourCycle">
-          <option value="24">24-hour</option>
-          <option value="12">12-hour (AM/PM)</option>
+          <option value="24" data-i18n="hour24">24-hour</option>
+          <option value="12" data-i18n="hour12">12-hour (AM/PM)</option>
         </select>
       </div>
       <div class="setting-group">
-        <label class="setting-label" for="dateFormat">Date Format</label>
+        <label class="setting-label" for="dateFormat" data-i18n="dateFormat">Date Format</label>
         <select id="dateFormat">
           <option value="YYYY/MM/DD HH:mm:ss">YYYY/MM/DD HH:mm:ss</option>
           <option value="YYYY-MM-DD HH:mm:ss">YYYY-MM-DD HH:mm:ss</option>
@@ -312,8 +344,22 @@
       </div>
     </div>
 
-    <button id="resetBtn" class="reset-btn">Reset to Defaults</button>
+    <button id="resetBtn" class="reset-btn" data-i18n="reset">Reset to Defaults</button>
   </div>
+
+  <footer>
+    <h4><span data-i18n="feedback">Help &amp; feedback</span><span id="version"></span></h4>
+    <a href="https://github.com/KUDsCo/timestamp-injector-for-gemini/issues/new" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="issues">Report a bug or suggest a feature</span><small>GitHub</small>
+    </a>
+    <a href="https://kuds.blog/google/timestamp-injector-for-gemini/#comment-reply-btn" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="blog">Ask on the blog (Japanese)</span><small>KUDs Blog</small>
+    </a>
+    <a href="https://kuds.jp/#about" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="contact">Contact KUDs privately</span><small data-i18n="email">Email</small>
+    </a>
+    <p data-i18n="notice">GitHub and blog posts are public. Keep personal data and chats private. Report security issues by email.</p>
+  </footer>
 
   <script src="popup.js"></script>
 </body>
