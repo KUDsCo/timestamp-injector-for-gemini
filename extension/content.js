@@ -2,6 +2,8 @@ let currentSettings = {
     enabled: true,
     textColor: '#888888',
     fontSize: '0.875rem',
+    fontFamily: 'inherit',
+    italic: true,
     dateFormat: 'YYYY/MM/DD HH:mm:ss',
     hourCycle: '24'
 };
@@ -18,6 +20,8 @@ if (typeof chrome !== 'undefined' && chrome.storage) {
         if (changes.hourCycle) currentSettings.hourCycle = changes.hourCycle.newValue;
         if (changes.enabled !== undefined) currentSettings.enabled = changes.enabled.newValue;
         if (changes.textColor) currentSettings.textColor = changes.textColor.newValue;
+        if (changes.fontFamily) currentSettings.fontFamily = changes.fontFamily.newValue ?? 'inherit';
+        if (changes.italic) currentSettings.italic = changes.italic.newValue ?? true;
         if (changes.fontSize) currentSettings.fontSize = changes.fontSize.newValue;
         if (changes.dateFormat) currentSettings.dateFormat = changes.dateFormat.newValue;
 
@@ -29,6 +33,8 @@ if (typeof chrome !== 'undefined' && chrome.storage) {
             el.style.display = currentSettings.enabled ? 'block' : 'none';
             el.style.color = currentSettings.textColor;
             el.style.fontSize = currentSettings.fontSize;
+            el.style.fontFamily = currentSettings.fontFamily;
+            el.style.fontStyle = currentSettings.italic ? 'italic' : 'normal';
             
             // Re-format text
             const timestampStr = el.getAttribute('data-timestamp');
@@ -121,7 +127,8 @@ function renderTimestamp(targetElem, timestamp, role, inside = false) {
     Object.assign(timeEl.style, {
         color: currentSettings.textColor,
         fontSize: currentSettings.fontSize,
-        fontStyle: 'italic',
+        fontFamily: currentSettings.fontFamily,
+        fontStyle: currentSettings.italic ? 'italic' : 'normal',
         opacity: '0.8',
         display: currentSettings.enabled ? 'block' : 'none',
         width: '100%',

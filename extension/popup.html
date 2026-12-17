@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <style>
@@ -135,6 +135,29 @@
       cursor: pointer;
     }
 
+    .type-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .italic-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-style: italic;
+      cursor: pointer;
+      padding-top: 22px;
+    }
+
+    .italic-option input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
     /* Toggle Switch */
     .toggle-container {
       display: flex;
@@ -217,7 +240,7 @@
     <h3>Timestamps</h3>
     <div class="toggle-container">
       <label class="switch">
-        <input type="checkbox" id="enableToggle" checked>
+        <input type="checkbox" id="enableToggle" aria-label="Show timestamps" checked>
         <span class="slider"></span>
       </label>
     </div>
@@ -240,12 +263,32 @@
       </div>
       
       <div class="setting-group">
-        <label class="setting-label">Text Size</label>
-        <select id="fontSize">
-          <option value="0.75rem">Small</option>
-          <option value="0.875rem">Medium</option>
-          <option value="1rem">Large</option>
+        <label class="setting-label" for="fontFamily">Font</label>
+        <select id="fontFamily">
+          <option value="inherit">Gemini default</option>
+          <option value="system-ui, sans-serif">System UI</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Times New Roman', serif">Times New Roman</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="monospace">Monospace</option>
         </select>
+      </div>
+
+      <div class="setting-group type-row">
+        <div>
+          <label class="setting-label" for="fontSize">Text Size</label>
+          <select id="fontSize">
+            <option value="0.75rem">Small</option>
+            <option value="0.875rem">Medium</option>
+            <option value="1rem">Large</option>
+          </select>
+        </div>
+        <label class="italic-option">
+          <input type="checkbox" id="italic" checked>
+          Italic
+        </label>
       </div>
 
       <div class="setting-group">
@@ -256,7 +299,7 @@
         </select>
       </div>
       <div class="setting-group">
-        <label class="setting-label">Date Format</label>
+        <label class="setting-label" for="dateFormat">Date Format</label>
         <select id="dateFormat">
           <option value="YYYY/MM/DD HH:mm:ss">YYYY/MM/DD HH:mm:ss</option>
           <option value="YYYY-MM-DD HH:mm:ss">YYYY-MM-DD HH:mm:ss</option>

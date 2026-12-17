@@ -18,11 +18,20 @@ const history = (key = id, timestamp = iso) => ({
         timestamp
     } }] } } }, path: []
 });
-function page(html) {
+function page(html, saved) {
     const { window, document } = parseHTML('<html><body>' + html + '</body></html>');
     Object.defineProperty(document, 'readyState', { value: 'loading' });
     const frames = [];
+    let notify;
+    const chrome = saved && {
+        storage: {
+            sync: { get: (defaults, cb) => queueMicrotask(() => cb({ ...defaults, ...saved })) },
+            onChanged: { addListener: fn => { notify = fn; } }
+        },
+        runtime: { onMessage: { addListener() {} } }
+    };
     const ctx = vm.createContext({
+        chrome,
         window, document, MutationObserver: window.MutationObserver, CustomEvent: window.CustomEvent,
         requestAnimationFrame: fn => frames.push(fn)
     });
@@ -32,6 +41,9 @@ function page(html) {
     document.dispatchEvent(new window.Event('DOMContentLoaded'));
     return {
         document,
+        change(values) {
+            notify(Object.fromEntries(Object.entries(values).map(([k, newValue]) => [k, { newValue }])), 'sync');
+        },
         parse: vm.runInContext('JSON.parse', ctx),
         times() {
             while (frames.length) frames.shift()();
@@ -104,4 +116,39 @@ test('independent history pages and a question without an answer', () => {
     assert.deepEqual(p.times(), [seconds, seconds]);
     p.parse(JSON.stringify(history('1234', '2026-11-25T02:32:43Z')));
     assert.deepEqual(p.times(), [seconds, seconds, seconds + 60]);
+});
+
+test('font and italic settings are independent for existing and later turns', async () => {
+    const p = page(modern() + modern('1234'), { fontSize: '1rem' });
+    p.parse(JSON.stringify(history()));
+    await Promise.resolve();
+    function check(font, style, count = 2) {
+        assert.equal(p.times().length, count);
+        for (const el of p.document.querySelectorAll('time')) {
+            assert.equal(el.style.fontFamily, font);
+            assert.equal(el.style.fontStyle, style);
+            assert.equal(el.style.fontSize, '1rem');
+        }
+    }
+    check('inherit', 'italic');
+    p.change({ italic: false });
+    check('inherit', 'normal');
+    p.change({ fontFamily: 'Georgia, serif' });
+    p.parse(JSON.stringify(history('1234')));
+    check('Georgia, serif', 'normal', 4);
+    p.change({ italic: true });
+    check('Georgia, serif', 'italic', 4);
+    p.change({ fontFamily: 'inherit' });
+    check('inherit', 'italic', 4);
+});
+
+test('saved typography applies to legacy history immediately', async () => {
+    const p = page(`<div class="conversation-container" id="${id}"><user-query></user-query></div>`,
+        { italic: false, fontFamily: 'monospace' });
+    p.parse(JSON.stringify([[['c_abc', 'r_' + id], null, null, null, [seconds, 123]]]));
+    assert.deepEqual(p.times(), [seconds]);
+    await Promise.resolve();
+    const time = p.document.querySelector('time');
+    assert.equal(time.style.fontStyle, 'normal');
+    assert.equal(time.style.fontFamily, 'monospace');
 });
