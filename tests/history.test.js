@@ -28,7 +28,10 @@ function page(html, saved) {
             sync: { get: (defaults, cb) => queueMicrotask(() => cb({ ...defaults, ...saved })) },
             onChanged: { addListener: fn => { notify = fn; } }
         },
-        runtime: { onMessage: { addListener() {} } }
+        runtime: {
+            getURL: file => 'chrome-extension://test/' + file,
+            onMessage: { addListener() {} }
+        }
     };
     const ctx = vm.createContext({
         chrome,
@@ -174,3 +177,26 @@ for (const [browser, site] of [['en', 'ja'], ['ja', 'en']]) {
         }
     });
 }
+
+test('bundled Google Sans injects local @font-face rules once when selected', async () => {
+    const googleSans = "'Timestamp Google Sans', 'Google Sans', sans-serif";
+    const p = page(modern(), { fontFamily: 'inherit' });
+    p.parse(JSON.stringify(history()));
+    await Promise.resolve();
+    assert.deepEqual(p.times(), [seconds, seconds]);
+    assert.equal(p.document.getElementById('gemini-timestamp-google-sans'), null);
+
+    p.change({ fontFamily: googleSans });
+    p.change({ fontFamily: googleSans });
+    const styles = p.document.querySelectorAll('#gemini-timestamp-google-sans');
+    assert.equal(styles.length, 1);
+    assert.match(styles[0].textContent, /font-family: 'Timestamp Google Sans'/);
+    assert.match(styles[0].textContent, /chrome-extension:\/\/test\/fonts\/google-sans-timestamp-400-normal\.woff2/);
+    assert.match(styles[0].textContent, /chrome-extension:\/\/test\/fonts\/google-sans-timestamp-400-italic\.woff2/);
+    assert.match(styles[0].textContent, /unicode-range: U\+0020, U\+002D, U\+002F-003A, U\+0041, U\+004D, U\+0050/);
+    assert.match(styles[0].textContent, /font-style: normal/);
+    assert.match(styles[0].textContent, /font-style: italic/);
+    for (const time of p.document.querySelectorAll('time')) {
+        assert.equal(time.style.fontFamily, googleSans);
+    }
+});

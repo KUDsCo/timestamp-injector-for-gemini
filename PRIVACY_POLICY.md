@@ -19,7 +19,7 @@ This extension does not use any third-party APIs, trackers, or external servers.
 
 ## サポートとデータの扱い
 
-Timestamp Injector for Gemini は、日時の表示に必要な情報をブラウザー内で処理します。会話や閲覧履歴を開発者に送信しません。表示の設定はブラウザーの同期ストレージに保存され、同期を有効にしている場合は端末間で共有されます。選択できるフォントは端末上のものです。
+Timestamp Injector for Gemini は、日時の表示に必要な情報をブラウザー内で処理します。会話や閲覧履歴を開発者に送信しません。表示の設定はブラウザーの同期ストレージに保存され、同期を有効にしている場合は端末間で共有されます。選択できるフォントは拡張機能に同梱されたもの（Google Sans）または端末上のものです。
 
 Support pages have their own privacy policies. Information you submit there is separate from the extension. The extension never sends support messages automatically.
 

@@ -5,10 +5,10 @@ Browser extension to inject timestamps into AI chat interfaces (currently tailor
 ## Features
 
 - Gemini が記録した各ターンの日時を、質問と回答の下に表示します。両方に同じターンの日時を使います。
-- ポップアップで文字色・サイズ・日時形式を変更できます。Font で端末のフォントを選び、Italic で斜体を個別に切り替えられます。端末にないフォントを選ぶと、同じ系統の代替フォントで表示します。
+- ポップアップで文字色・サイズ・日時形式を変更できます。Font で Google Sans（拡張機能に同梱、SIL OFL 1.1）や端末のフォントを選び、Italic で斜体を個別に切り替えられます。端末にないフォントを選ぶと、同じ系統の代替フォントで表示します。
 - 12時間（AM/PM）と24時間を切り替えられます。日時が届いていないターンは空欄になり、履歴の読み込み後に表示されます。
 
-The popup lets you set a local font, italics, text color, size, date format and a 12- or 24-hour clock. If a chosen font is unavailable, the browser uses a fallback. Both messages show the recorded turn time. When no time is available, the extension leaves it blank. Firefox offers preset colors only.
+The popup lets you set Google Sans (bundled locally under SIL OFL 1.1), a local system font, italics, text color, size, date format and a 12- or 24-hour clock. If a chosen system font is unavailable, the browser uses a fallback. Both messages show the recorded turn time. When no time is available, the extension leaves it blank. Firefox offers preset colors only.
 
 Firefox では文字色をプリセットから選べます。
 
@@ -54,3 +54,5 @@ Please keep personal information, credentials, chat content and unredacted scree
 ## License
 
 MIT License
+
+Bundled Google Sans font files in `extension/fonts/` are subsetted to timestamp glyphs (`0-9`, `-`, `/`, `:`, space, `A`, `M`, `P`) and licensed under the [SIL Open Font License 1.1](extension/fonts/OFL.txt).
