@@ -28,7 +28,15 @@ test('both locales cover all labels and the manifest without new permissions', (
     assert.equal(manifest.name, '__MSG_extensionName__');
     assert.equal(manifest.description, '__MSG_extensionDescription__');
     assert.deepEqual(manifest.permissions, ['storage']);
-    assert.equal(document.querySelectorAll('#fontFamily option').length, 8);
+    assert.deepEqual(manifest.web_accessible_resources, [{
+        resources: [
+            'fonts/google-sans-timestamp-400-normal.woff2',
+            'fonts/google-sans-timestamp-400-italic.woff2'
+        ],
+        matches: ['https://gemini.google.com/*']
+    }]);
+    assert.equal(document.querySelectorAll('#fontFamily option').length, 9);
+    assert.ok(document.querySelector('#fontFamily option[value="\'Timestamp Google Sans\', \'Google Sans\', sans-serif"]'));
     assert.ok(document.querySelector('#italic'));
     for (const lang of ['en', 'ja']) {
         const messages = JSON.parse(read('_locales/' + lang + '/messages.json'));

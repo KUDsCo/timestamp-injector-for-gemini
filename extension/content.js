@@ -1,3 +1,37 @@
+const GOOGLE_SANS_FAMILY = 'Timestamp Google Sans';
+const GOOGLE_SANS_STYLE_ID = 'gemini-timestamp-google-sans';
+
+function ensureBundledFont(fontFamily) {
+    if (!fontFamily?.includes(GOOGLE_SANS_FAMILY)) return;
+    if (document.getElementById(GOOGLE_SANS_STYLE_ID)) return;
+    if (typeof chrome === 'undefined' || !chrome.runtime?.getURL) return;
+    const target = document.head || document.documentElement;
+    if (!target) return;
+
+    const normalUrl = chrome.runtime.getURL('fonts/google-sans-timestamp-400-normal.woff2');
+    const italicUrl = chrome.runtime.getURL('fonts/google-sans-timestamp-400-italic.woff2');
+    const styleEl = document.createElement('style');
+    styleEl.id = GOOGLE_SANS_STYLE_ID;
+    styleEl.textContent = `
+@font-face {
+    font-family: '${GOOGLE_SANS_FAMILY}';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0020, U+002D, U+002F-003A, U+0041, U+004D, U+0050;
+    src: url('${normalUrl}') format('woff2');
+}
+@font-face {
+    font-family: '${GOOGLE_SANS_FAMILY}';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0020, U+002D, U+002F-003A, U+0041, U+004D, U+0050;
+    src: url('${italicUrl}') format('woff2');
+}`;
+    target.appendChild(styleEl);
+}
+
 let currentSettings = {
     enabled: true,
     textColor: '#888888',
@@ -29,6 +63,7 @@ if (typeof chrome !== 'undefined' && chrome.storage) {
     });
 
     function refreshSettings() {
+        ensureBundledFont(currentSettings.fontFamily);
         document.querySelectorAll('.gemini-timestamp').forEach(el => {
             el.style.display = currentSettings.enabled ? 'block' : 'none';
             el.style.color = currentSettings.textColor;
@@ -137,6 +172,7 @@ function renderTimestamp(targetElem, timestamp, role, inside = false) {
         textAlign: role === 'user' ? 'right' : 'left'
     });
 
+    ensureBundledFont(currentSettings.fontFamily);
     if (!existing) targetElem.insertAdjacentElement(inside ? 'beforeend' : 'afterend', timeEl);
 }
 

@@ -41,5 +41,16 @@
   ],
   "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "111",
-  "default_locale": "en"
+  "default_locale": "en",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/google-sans-timestamp-400-normal.woff2",
+        "fonts/google-sans-timestamp-400-italic.woff2"
+      ],
+      "matches": [
+        "https://gemini.google.com/*"
+      ]
+    }
+  ]
 }
